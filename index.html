@@ -98,6 +98,13 @@ footer .logo{height:34px;opacity:.95}
 .get .item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 6px 18px rgba(27,27,32,.05)}
 .get .num{width:34px;height:34px;border-radius:50%;background:var(--char);color:var(--gold2);font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .get h3{font-size:16.5px;line-height:1.3}.get p{font-size:14px;color:var(--mut);margin-top:4px;line-height:1.5}
+.order-pop{position:fixed;top:14px;right:14px;z-index:60;width:min(330px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:18px;border:1px solid var(--line);border-left:5px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.28);padding:15px 16px;display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.order-pop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.order-pop .ava{flex:0 0 46px;height:46px;border-radius:50%;background:var(--char);color:var(--gold2);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.order-pop p{font-size:15px;line-height:1.45}
+.order-pop p b{font-weight:850}
+.order-pop .waktu{font-size:12.5px;color:var(--mut);margin-top:3px}
+.order-pop .tutup{margin-left:auto;background:none;border:0;font-size:19px;line-height:1;color:#9a9587;cursor:pointer;padding:2px 4px}
 .sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:540px;background:rgba(18,18,24,.96);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:50;border-top:1px solid rgba(208,170,92,.45)}
 .sticky a{display:block;background:linear-gradient(180deg,#27c162,var(--wa2));color:#fff;text-decoration:none;text-align:center;font-weight:850;font-size:17.5px;border-radius:14px;padding:15px 14px}
 .sticky small{display:block;font-size:12.5px;font-weight:600;opacity:.92}
@@ -364,6 +371,35 @@ footer .logo{height:34px;opacity:.95}
     }
   }
   window.addEventListener("pageshow", function () { resetCtas(); });
+})();
+</script>
+<div class="order-pop" id="orderPop" role="status" aria-live="polite">
+  <div class="ava" id="orderAva">B</div>
+  <div><p id="orderText"></p><p class="waktu" id="orderWaktu"></p></div>
+  <button class="tutup" id="orderTutup" aria-label="Tutup notifikasi">&times;</button>
+</div>
+<script>
+(function(){
+  var nama=["Budi","Agus","Slamet","Joko","Bambang","Hendra","Rudi","Dedi","Andi","Yusuf","Rahmat","Fajar","Eko","Wawan","Dian","Rizki","Herman","Sutrisno","Arief","Bagus"];
+  var kota=["Jakarta","Surabaya","Bandung","Medan","Semarang","Palembang","Tangerang","Bekasi","Depok","Bogor","Yogyakarta","Solo","Malang","Pekanbaru","Batam","Balikpapan","Banjarmasin","Pontianak","Samarinda","Cirebon"];
+  var paket=["1 botol EROJAN","2 botol EROJAN","3 botol EROJAN","1 botol EROJAN + 1 box COFFIY","2 botol EROJAN + 1 box COFFIY","Paket bundling EROJAN + COFFIY"];
+  var waktu=["baru saja","2 menit lalu","5 menit lalu","8 menit lalu","12 menit lalu","15 menit lalu"];
+  var pop=document.getElementById("orderPop"),txt=document.getElementById("orderText"),
+      wkt=document.getElementById("orderWaktu"),ava=document.getElementById("orderAva"),
+      tutup=document.getElementById("orderTutup"),berhenti=false,timer=null;
+  function acak(a){return a[Math.floor(Math.random()*a.length)];}
+  function tampil(){
+    if(berhenti||document.hidden){jadwal(6000);return;}
+    var n=acak(nama);
+    ava.textContent=n.charAt(0);
+    txt.innerHTML="<b>"+n+" dari "+acak(kota)+"</b> baru saja order <b>"+acak(paket)+"</b>";
+    wkt.textContent=acak(waktu)+" \u2022 via WhatsApp";
+    pop.classList.add("show");
+    timer=setTimeout(function(){pop.classList.remove("show");jadwal(6500+Math.random()*4500);},5600);
+  }
+  function jadwal(ms){timer=setTimeout(tampil,ms);}
+  tutup.addEventListener("click",function(){berhenti=true;clearTimeout(timer);pop.classList.remove("show");});
+  jadwal(3500);
 })();
 </script>
 </body>
