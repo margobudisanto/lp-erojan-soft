@@ -105,6 +105,13 @@ footer .logo{height:34px;opacity:.95}
 .order-pop p b{font-weight:850}
 .order-pop .waktu{font-size:11.5px;color:var(--mut);margin-top:3px}
 .order-pop .tutup{margin-left:auto;background:none;border:0;font-size:19px;line-height:1;color:#9a9587;cursor:pointer;padding:2px 4px}
+.ingredients{background:var(--char);border-radius:20px;padding:8px 18px;margin-top:18px;box-shadow:0 14px 30px rgba(27,27,32,.16)}
+.ing{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ing:last-child{border-bottom:0}
+.ing .no{flex:0 0 38px;height:38px;border-radius:12px;border:1px solid rgba(208,170,92,.65);color:var(--gold2);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;background:rgba(208,170,92,.1)}
+.ing h3{color:#fff;font-size:16.5px;line-height:1.3}
+.ing p{color:#b9b3a4;font-size:13px;margin-top:1px}
+.ing .leaf{margin-left:auto;color:var(--gold);opacity:.85;flex:0 0 auto}
 .sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:540px;background:rgba(18,18,24,.96);padding:10px 14px calc(12px + env(safe-area-inset-bottom));z-index:50;border-top:1px solid rgba(208,170,92,.45)}
 .sticky a{display:block;background:linear-gradient(180deg,#27c162,var(--wa2));color:#fff;text-decoration:none;text-align:center;font-weight:850;font-size:15px;border-radius:13px;padding:12px 12px;line-height:1.3}
 .sticky small{display:block;font-size:11.5px;font-weight:600;opacity:.92}
@@ -194,13 +201,13 @@ footer .logo{height:34px;opacity:.95}
   <section>
     <h2>Enam Bahan <span class="gold">Herbalnya</span></h2>
     <p class="lead">Komposisi yang tercatat pada entri BPOM EROJAN:</p>
-    <div class="pills">
-      <span class="pill"><span>●</span> Butea Superba</span>
-      <span class="pill"><span>●</span> Cuscuta Chinensis</span>
-      <span class="pill"><span>●</span> Epimedium Brevicornum</span>
-      <span class="pill"><span>●</span> Eurycoma Longifolia</span>
-      <span class="pill"><span>●</span> Lepidium Meyenii</span>
-      <span class="pill"><span>●</span> Tribulus Terrestris</span>
+    <div class="ingredients">
+      <div class="ing"><div class="no">01</div><div><h3>Butea Superba</h3><p>Bahan herbal pilihan</p></div><svg class="leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 1 0 2 .1 3 .3C18.8 12 16 20 11 20Z"/><path d="M4 21c2-6 6-10 12-13"/></svg></div>
+      <div class="ing"><div class="no">02</div><div><h3>Cuscuta Chinensis</h3><p>Bahan herbal pilihan</p></div><svg class="leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 1 0 2 .1 3 .3C18.8 12 16 20 11 20Z"/><path d="M4 21c2-6 6-10 12-13"/></svg></div>
+      <div class="ing"><div class="no">03</div><div><h3>Epimedium Brevicornum</h3><p>Bahan herbal pilihan</p></div><svg class="leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 1 0 2 .1 3 .3C18.8 12 16 20 11 20Z"/><path d="M4 21c2-6 6-10 12-13"/></svg></div>
+      <div class="ing"><div class="no">04</div><div><h3>Eurycoma Longifolia</h3><p>Pasak bumi</p></div><svg class="leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 1 0 2 .1 3 .3C18.8 12 16 20 11 20Z"/><path d="M4 21c2-6 6-10 12-13"/></svg></div>
+      <div class="ing"><div class="no">05</div><div><h3>Lepidium Meyenii</h3><p>Maca</p></div><svg class="leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 1 0 2 .1 3 .3C18.8 12 16 20 11 20Z"/><path d="M4 21c2-6 6-10 12-13"/></svg></div>
+      <div class="ing"><div class="no">06</div><div><h3>Tribulus Terrestris</h3><p>Bahan herbal pilihan</p></div><svg class="leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 1 0 2 .1 3 .3C18.8 12 16 20 11 20Z"/><path d="M4 21c2-6 6-10 12-13"/></svg></div>
     </div>
     <p class="lead" style="margin-top:16px">Satu botol berisi <b>60 kapsul @ 418.4 mg</b> — cukup untuk rutinitas pagi–malam selama sebulan.</p>
   </section>
